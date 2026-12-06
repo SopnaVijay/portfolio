@@ -50,23 +50,11 @@ export function Hero() {
 
       <div className="relative mx-auto grid max-w-6xl grid-cols-1 items-center gap-12 px-5 sm:px-8 lg:grid-cols-[1.15fr_1fr] lg:gap-16 [&>*]:min-w-0">
         <div>
-          <a
-            href="#contact"
-            className="inline-flex items-center gap-2 rounded-full border border-line bg-surface/70 px-3 py-1.5 text-sm text-ink transition-colors hover:border-signal"
-          >
-            <span className="pulse-dot size-2 rounded-full bg-ok" aria-hidden="true" />
-            {site.availability.badge}
-          </a>
-
-          <p className="mt-8 flex flex-wrap items-baseline gap-x-3 gap-y-1">
-            <span className="text-xl font-medium tracking-tight text-ink sm:text-2xl">{site.name}</span>
-            <span className="font-mono text-sm text-muted">{hero.eyebrow}</span>
-          </p>
-          <h1 id="hero-title" className="mt-4 font-display text-[2.75rem] leading-[1.02] tracking-tight text-ink sm:text-7xl">
-            {hero.headline.lead}{" "}
-            <em className="text-signal-ink">{hero.headline.accent}</em>
+          <h1 id="hero-title" className="font-display text-[3.5rem] leading-[1] tracking-tight text-ink sm:text-8xl">
+            {site.name}
           </h1>
-          <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted">{hero.sub}</p>
+          <p className="mt-4 font-display text-3xl leading-tight text-signal-ink italic sm:text-4xl">{hero.role}</p>
+          <p className="mt-6 max-w-xl text-lg leading-relaxed text-pretty text-muted">{hero.sub}</p>
 
           <div className="mt-9 flex flex-wrap gap-3">
             <a

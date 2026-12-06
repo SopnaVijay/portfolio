@@ -4,6 +4,7 @@ const links = [
   { label: "Email", value: site.email, href: `mailto:${site.email}` },
   { label: "LinkedIn", value: "in/sopna-vijay-a26232250", href: site.linkedin },
   { label: "GitHub", value: "SopnaVijay", href: site.github },
+  { label: "Topmate", value: "topmate.io/sopna_v", href: site.topmate },
 ];
 
 export function Contact() {
@@ -15,7 +16,7 @@ export function Contact() {
           05 <span className="text-faint">/</span> Contact
         </p>
         <h2 id="contact-title" className="reveal mt-4 max-w-4xl font-display text-5xl leading-[1.02] text-ink sm:text-7xl">
-          Building agents? <em className="text-signal-ink">Let&apos;s talk.</em>
+          Building AI agents? <em className="text-signal-ink">Let&apos;s talk.</em>
         </h2>
         <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted">{site.availability.statement}</p>
 
@@ -28,7 +29,7 @@ export function Contact() {
           </a>
         </div>
 
-        <ul className="mt-14 grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-3">
+        <ul className="mt-14 grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
           {links.map((l) => (
             <li key={l.label} className="bg-bg">
               <a
@@ -54,8 +55,8 @@ export function Footer() {
   return (
     <footer className="border-t border-line">
       <div className="mx-auto flex max-w-6xl flex-col gap-2 px-5 py-8 font-mono text-xs text-faint sm:flex-row sm:items-center sm:justify-between sm:px-8">
-        <p>© 2026 {site.name}. Built with Next.js, deployed on Vercel.</p>
-        <p>{site.location} · {site.availability.badge}</p>
+        <p>© {new Date().getFullYear()} {site.name}. Built with Next.js, deployed on Vercel.</p>
+        <p>{site.location}</p>
       </div>
     </footer>
   );

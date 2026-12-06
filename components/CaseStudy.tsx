@@ -1,5 +1,4 @@
 import type { CaseStudy as CaseStudyData, Line } from "@/content/site";
-import { ArchDiagram } from "./ArchDiagram";
 import { isVisible, Text, visibleLines } from "./Text";
 
 function Block({ title, accent, children }: { title: string; accent?: boolean; children: React.ReactNode }) {
@@ -50,9 +49,16 @@ export function CaseStudy({ study, index }: { study: CaseStudyData; index: numbe
       </header>
 
       <div className="mt-8">
-        <Block title="Architecture">
-          <ArchDiagram stages={study.architecture} label={study.name} />
-          {study.archNote ? <p className="mt-3 font-mono text-xs leading-relaxed text-muted">↳ {study.archNote}</p> : null}
+        <Block title="Key design decisions">
+          <ol className="grid gap-3 md:grid-cols-3">
+            {study.decisions.map((d, i) => (
+              <li key={d.title} className="rounded-xl border border-line bg-bg/60 p-5">
+                <p className="font-mono text-xs text-signal-ink">{String(i + 1).padStart(2, "0")}</p>
+                <h5 className="mt-2 font-medium leading-snug text-ink">{d.title}</h5>
+                <p className="mt-2 text-sm leading-relaxed text-muted">{d.why}</p>
+              </li>
+            ))}
+          </ol>
         </Block>
       </div>
 

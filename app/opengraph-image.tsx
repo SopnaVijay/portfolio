@@ -1,9 +1,9 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
-import { site } from "@/content/site";
+import { hero, site } from "@/content/site";
 
-export const alt = `${site.name}, AI Engineer building production agents`;
+export const alt = `${site.name}, ${hero.role}`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -25,20 +25,17 @@ export default async function Image() {
           color: "#f3eee7",
         }}
       >
-        <div style={{ display: "flex", alignItems: "center", gap: 16, fontSize: 26, color: "#b0a89e" }}>
-          <div style={{ width: 14, height: 14, borderRadius: 7, background: "#7fd1a0" }} />
-          {site.availability.badge}
-        </div>
+        <div style={{ display: "flex", fontSize: 26, color: "#b0a89e" }}>Portfolio</div>
 
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div style={{ fontFamily: "Instrument Serif", fontSize: 108, lineHeight: 1 }}>{site.name}</div>
           <div style={{ display: "flex", fontFamily: "Instrument Serif", fontSize: 54, lineHeight: 1.15, marginTop: 24, color: "#f7b347" }}>
-            AI Engineer building production agents
+            {hero.role}
           </div>
         </div>
 
         <div style={{ display: "flex", justifyContent: "space-between", fontSize: 24, color: "#8d857b" }}>
-          <span>WhatsApp · Meeting · Multi-agent insights · LLM enrichment</span>
+          <span>Production AI agents · reliability · testing</span>
           <span>sopnavj.vercel.app</span>
         </div>
       </div>

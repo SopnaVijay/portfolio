@@ -30,26 +30,24 @@ export const site = {
   location: "Chennai, India",
   title: "Sopna Vijay | AI Engineer building production agents",
   description:
-    "AI Engineer at Elevation AI. I design, ship and own production AI agents: WhatsApp and meeting agents, multi-agent insight pipelines and LLM data enrichment. Open to roles in Dubai/UAE and remote.",
+    "AI Engineer, agentic systems. I architect agentic AI workflows from scratch to production, working close to clients and business workflows, with a grounding in finance and a focus on reliability and measurable outcomes.",
   email: "sopna10.tech@gmail.com",
   linkedin: "https://www.linkedin.com/in/sopna-vijay-a26232250/",
   github: "https://github.com/SopnaVijay",
+  topmate: "https://topmate.io/sopna_v",
   resume: "/resume.pdf",
   availability: {
-    badge: "Open to Dubai · Remote",
     statement:
       "I'm open to AI Engineer roles in Dubai and across the UAE (with visa sponsorship), and to fully remote roles.",
   },
 } as const;
 
 export const hero = {
-  eyebrow: "AI Engineer · Elevation AI",
-  // The one-line positioning, split so the accent part can be styled.
-  headline: { lead: "I build production AI agents that live", accent: "where teams already work." },
-  sub: "Agents that live in WhatsApp, meetings and data pipelines. I take them from architecture to deployment, and write the tests that keep them up in production.",
+  role: "AI Engineer · Agentic Systems",
+  sub: "I turn business workflows into agentic AI systems, from the first architecture sketch to production. Working close to clients and grounded in finance, I start from the workflow that drives the outcome, then use AI to connect the data, tools and people around it. My bar is simple: it holds up in production, and it measurably moves the result. And I love walking people through how it all works.",
   trace: [
     { kind: "in", text: 'msg  "what\'s due on my plate this week?"' },
-    { kind: "step", text: "verify  webhook signature ✓  ·  dedupe ✓" },
+    { kind: "step", text: "check   input validated ✓" },
     { kind: "step", text: "intent  tasks.list" },
     { kind: "tool", text: "call    tasks.search(owner=me, due<=fri)" },
     { kind: "step", text: "memory  session cache hit" },
@@ -64,21 +62,32 @@ export const hero = {
 
 export type Proof = { value: string; label: string; note?: Todo };
 
+/** Start of full-time AI engineering work. The proof strip counts from here. */
+const careerStart = { year: 2025, month: 6 };
+
+/** Whole half-years since careerStart, e.g. "1.5 yrs". Recomputed whenever the page regenerates (daily). */
+function experienceLabel(now = new Date()): string {
+  const months = (now.getFullYear() - careerStart.year) * 12 + (now.getMonth() + 1 - careerStart.month);
+  if (months < 12) return `${Math.max(months, 1)} mos`;
+  const years = Math.floor(months / 6) / 2;
+  return `${years} ${years === 1 ? "yr" : "yrs"}`;
+}
+
 export const proof: Proof[] = [
   {
-    value: "1.5 yrs",
-    label: "building production AI at Elevation AI (since June 2025)",
+    // A getter, so it's computed at render time, not once when the module loads.
+    get value() {
+      return experienceLabel();
+    },
+    label: "building production AI agents (since June 2025)",
   },
   {
-    value: "5",
-    label: "AI agents designed & built: conversational, meeting, insights, enrichment, research",
-    note: todo(
-      "Confirm the count. The resume says '3 production AI systems'; the brief lists 5 agents. Use one honest number everywhere.",
-    ),
+    value: "3",
+    label: "AI agents in production (WhatsApp, meetings, multi-agent insights), plus a client app backend shipped",
   },
   {
     value: "LangGraph · MCP",
-    label: "LangChain · Vertex AI · FastAPI · GCP",
+    label: "LangChain · FastAPI · vector search · cloud ML",
   },
   {
     value: "MRIET '25",
@@ -91,12 +100,10 @@ export const proof: Proof[] = [
  * ------------------------------------------------------------------------- */
 
 /**
- * Architecture diagrams are data: an ordered list of stages, each with one or
- * more nodes. The renderer draws them left→right on desktop, top→bottom on
- * mobile. `kind` only changes the styling.
+ * Case studies show design decisions (what was chosen and why) instead of
+ * architecture diagrams, so no system layout of employer work is published.
  */
-export type ArchNode = { label: string; detail?: string; kind?: "io" | "llm" | "tool" | "store" | "guard" };
-export type ArchStage = { name: string; nodes: ArchNode[] };
+export type Decision = { title: string; why: string };
 
 export type CaseStudy = {
   id: string;
@@ -109,9 +116,8 @@ export type CaseStudy = {
   /** Draft case studies show in `npm run dev` only, until their TODOs are filled. */
   draft?: boolean;
   built: Line[];
-  architecture: ArchStage[];
-  /** Optional cross-cutting concern shown under the diagram (e.g. a fallback chain). */
-  archNote?: string;
+  /** Three key decisions and the reasoning behind each. */
+  decisions: Decision[];
   stack: string[];
   evaluation: Line[];
   outcome: Line[];
@@ -121,31 +127,37 @@ export const caseStudies: CaseStudy[] = [
   {
     id: "whatsapp-agent",
     name: "WhatsApp Agent",
-    tagline: "An investment platform's tasks, deal pipeline and research, inside WhatsApp.",
+    tagline: "A business platform's tasks, projects and research, available inside WhatsApp.",
     status: "Production",
     role: "Sole owner, end to end: architecture, build, deployment, maintenance",
     period: "2026 – present",
     problem:
-      "The team's tasks, deal pipeline and private-market research lived inside a web platform, but the conversations happened on WhatsApp. Every question meant leaving the chat to go and look something up.",
+      "The team's tasks, projects and research lived in a web platform, but their conversations happened on WhatsApp. Every question meant leaving the chat to go and look something up.",
     built: [
       "An ambient agent that brings the platform into WhatsApp, taken from proof of concept to a live multi-channel deployment.",
-      "An LLM intent-classification layer that routes each incoming message to the right tool, acting as the decision layer across the platform's systems.",
+      "LLM intent routing that sends each message to the right tool: tasks, projects or research.",
       "Multimodal message handling, so the agent works with media as well as text.",
-      "A two-tier memory: vector similarity search for long-term institutional memory, and an in-memory cache for session state. Message content stays ephemeral for privacy.",
-      "A multi-tier AI-provider fallback, so an outage at one LLM provider doesn't take the agent down.",
+      "Memory for both the current conversation and longer-term context.",
+      "Input validation and abuse protection on every incoming message.",
     ],
-    architecture: [
-      { name: "Ingress", nodes: [{ label: "WhatsApp webhook", kind: "io" }, { label: "Auth + dedupe", detail: "signature check, duplicate-message routing, media bounds", kind: "guard" }] },
-      { name: "Decide", nodes: [{ label: "Intent classifier", detail: "LLM routing layer", kind: "llm" }] },
-      { name: "Act", nodes: [{ label: "Tasks", kind: "tool" }, { label: "Deal pipeline", kind: "tool" }, { label: "Research", kind: "tool" }] },
-      { name: "Remember", nodes: [{ label: "Vector memory", detail: "long-term", kind: "store" }, { label: "Session cache", detail: "short-term", kind: "store" }] },
-      { name: "Respond", nodes: [{ label: "LLM response", detail: "multi-provider fallback", kind: "llm" }, { label: "WhatsApp reply", kind: "io" }] },
+    decisions: [
+      {
+        title: "One router, many tools",
+        why: "Every message passes through a single intent classifier that picks the tool. Adding a capability means adding a tool, not rewriting the agent.",
+      },
+      {
+        title: "Two-tier memory",
+        why: "Long-term context lives in vector search; the live conversation sits in a fast in-memory cache. Each turn stays quick without forgetting what came before.",
+      },
+      {
+        title: "Tiered provider fallback",
+        why: "Any LLM call can fall back to another provider, so one provider's outage never takes the agent down.",
+      },
     ],
-    archNote: "Every LLM call goes through a tiered provider chain: if the primary times out or errors, the next tier answers.",
-    stack: ["Python", "LLM intent routing", "Vector similarity search", "In-memory session cache", "WhatsApp webhooks", "Multi-provider LLM fallback", "CI"],
+    stack: ["Python", "LLM intent routing", "Vector search", "In-memory session cache", "Webhooks", "Multi-provider LLM fallback", "CI"],
     evaluation: [
       "A comprehensive automated CI gate that every change has to pass before it ships.",
-      "Hardened the edges that break agents in production: webhook authentication, bounded media downloads and duplicate-message routing.",
+      "Hardened the edges that break messaging agents in production, with input validation and abuse protection at ingress.",
       "Fallback tiers designed so a provider outage degrades gracefully instead of failing silently.",
       todo("How do you check intent-routing quality? e.g. a labelled set of real messages and the routing accuracy on it, or how misroutes are reviewed."),
     ],
@@ -164,21 +176,26 @@ export const caseStudies: CaseStudy[] = [
     problem:
       "Decisions and action items from meetings depended on someone taking notes and following up by hand, so they got lost.",
     built: [
-      "Calendar integration that finds eligible meetings and pulls their transcripts from cloud storage, including video-conferencing recordings.",
+      "Calendar integration that picks up meetings and matches each one to its transcript.",
       "An LLM pipeline that produces structured summaries, key discussion points, decisions and action items.",
-      "Structured JSON and HTML reports uploaded to cloud storage automatically, with the summary sent to attendees.",
-      "Task extraction with deduplication, synced to external spreadsheets and internal pipeline tools.",
-      "Output-format selection that matches the actual meeting type, instead of forcing one rich template on every meeting.",
+      "Structured reports generated and stored automatically, with the summary sent to attendees.",
+      "Task extraction, synced to the team's task tools.",
     ],
-    architecture: [
-      { name: "Trigger", nodes: [{ label: "Calendar", detail: "eligible meetings", kind: "io" }] },
-      { name: "Retrieve", nodes: [{ label: "Transcript match", detail: "cloud storage + recordings", kind: "tool" }] },
-      { name: "Understand", nodes: [{ label: "LLM pipeline", detail: "summary · decisions · action items", kind: "llm" }, { label: "Format selector", detail: "by meeting type", kind: "guard" }] },
-      { name: "Extract", nodes: [{ label: "Task extraction", detail: "with dedupe", kind: "tool" }, { label: "MySQL", kind: "store" }] },
-      { name: "Deliver", nodes: [{ label: "JSON / HTML report", kind: "io" }, { label: "Email to attendees", kind: "io" }, { label: "Task sync", detail: "sheets + pipeline tools", kind: "io" }] },
+    decisions: [
+      {
+        title: "Format chosen by meeting type",
+        why: "A quick check-in and a planning session need different summaries. Forcing one rich template on every meeting produced noise.",
+      },
+      {
+        title: "De-duplicate before syncing tasks",
+        why: "The same action item often comes up more than once in a meeting. Removing duplicates before sync keeps the team's task list clean.",
+      },
+      {
+        title: "Never a blank summary",
+        why: "A multi-provider fallback chain sits behind the pipeline, so a provider outage delays a summary instead of producing an empty one.",
+      },
     ],
-    archNote: "A multi-provider LLM fallback chain sits behind the pipeline, so outages never produce blank summaries.",
-    stack: ["Python", "LangChain", "FastAPI", "Vertex AI", "Google Cloud", "MySQL", "JSON/HTML outputs"],
+    stack: ["Python", "LangChain", "FastAPI", "Cloud ML platform", "SQL", "Structured outputs"],
     evaluation: [
       "Shipped a comprehensive automated test suite for the pipeline.",
       "Designed the multi-provider fallback chain specifically to remove blank-output failures during provider outages.",
@@ -193,28 +210,35 @@ export const caseStudies: CaseStudy[] = [
   {
     id: "ai-insights-agent",
     name: "AI Insights Agent",
-    tagline: "A multi-agent pipeline that writes portfolio insights for a wealth-management platform.",
+    tagline: "A multi-agent pipeline that writes domain-specific insights for a financial services platform.",
     status: "Production",
     role: "Pipeline developer: agents, prompts, reliability fixes",
     period: "2025 – present",
     problem:
-      "A wealth-management platform needed insights across many asset classes, covering financial analysis, portfolio tracking and compliance obligations, written to financial-advisory standards.",
+      "A financial services platform needed regular, accurate insights across many categories of data, written to the tone and standards its domain requires.",
     built: [
-      "A multi-agent pipeline with dedicated agents for financial analysis, portfolio tracking and compliance-related obligations.",
-      "Workflows that analyse client financial data across asset categories to produce investment insights, portfolio snapshots and market-signal detection.",
-      "Asset-class-specific prompt templates, tuned for tone and forward-looking language that meets financial-advisory standards.",
+      "A multi-agent pipeline with specialist agents for different kinds of analysis.",
+      "Workflows that turn structured data into insights, periodic snapshots and signal detection.",
+      "Prompt templates tuned for the tone and wording expected in domain-specific advisory content.",
     ],
-    architecture: [
-      { name: "Inputs", nodes: [{ label: "Portfolio data", detail: "SQL", kind: "store" }, { label: "Knowledge graph + vector search", kind: "store" }] },
-      { name: "Specialist agents", nodes: [{ label: "Financial analysis", kind: "llm" }, { label: "Portfolio tracking", kind: "llm" }, { label: "Compliance obligations", kind: "llm" }] },
-      { name: "Score", nodes: [{ label: "Scoring + dedupe", kind: "guard" }] },
-      { name: "Synthesise", nodes: [{ label: "Synthesis pass", detail: "asset-class templates", kind: "llm" }] },
-      { name: "Output", nodes: [{ label: "Insights · snapshots · signals", kind: "io" }] },
+    decisions: [
+      {
+        title: "Specialists over one big prompt",
+        why: "Each agent owns one kind of analysis, so its prompt stays focused and it can be tested on its own.",
+      },
+      {
+        title: "Score and de-duplicate before writing",
+        why: "Candidate insights are scored and de-duplicated before the final synthesis pass, so the output isn't repetitive or low-value.",
+      },
+      {
+        title: "Templates per category",
+        why: "Different categories of data need different tone and framing, so each gets its own template instead of one generic prompt.",
+      },
     ],
     stack: ["Python", "LangGraph", "LangChain", "LLMs", "SQL", "Vector search", "Knowledge graphs"],
     evaluation: [
       "Diagnosed and fixed the failure modes that matter in multi-agent pipelines: timeouts, scoring miscalibration, deduplication failures and synthesis-pass issues.",
-      "Iterated prompts against financial-advisory standards for tone, asset-class fit and forward-looking language.",
+      "Iterated prompts against the domain's content standards for tone, category fit and wording.",
       todo("How is output quality judged? e.g. a review rubric with advisors, golden examples, or an LLM-as-judge check."),
     ],
     outcome: [
@@ -223,57 +247,43 @@ export const caseStudies: CaseStudy[] = [
     ],
   },
   {
-    id: "enrichment-agent",
-    name: "Enrichment Agent",
-    tagline: "LLM-powered enrichment that turns raw records into structured, auditable data.",
-    status: "In development",
-    role: "Designing and building the enrichment pipeline",
-    period: "2025 – present",
-    problem:
-      "Raw incoming records lacked the context and structure that downstream analytics and automation need.",
-    built: [
-      "An enrichment pipeline that normalises, validates and enriches incoming data.",
-      "Integrations with multiple external data sources and APIs that add derived insights and metadata to records.",
-      "Structured LLM outputs, designed for accuracy, consistency and explainability.",
-    ],
-    architecture: [
-      { name: "Ingest", nodes: [{ label: "Raw records", kind: "io" }] },
-      { name: "Normalise", nodes: [{ label: "Normalise + validate", kind: "guard" }] },
-      { name: "Enrich", nodes: [{ label: "External APIs", kind: "tool" }, { label: "LLM enrichment", detail: "structured outputs", kind: "llm" }] },
-      { name: "Verify", nodes: [{ label: "Schema + consistency checks", kind: "guard" }] },
-      { name: "Output", nodes: [{ label: "Enriched, auditable records", kind: "store" }] },
-    ],
-    stack: ["Python", "LLMs", "Structured outputs", "External APIs", "Data validation"],
-    evaluation: [
-      "Schema-validated structured outputs, so malformed LLM responses are caught instead of written.",
-      "Designed for explainability: enriched fields are traceable, which supports auditable decisions.",
-      todo("Add how accuracy is measured, e.g. spot-check sample size, field-level accuracy, or agreement with a source of truth."),
-    ],
-    outcome: [todo("Is this live yet? If so, change status to Production and add records enriched or coverage gained.")],
-  },
-  {
     id: "research-automation-agent",
-    name: "PitchBook Research Agent",
-    draft: true, // TODO: fill in the gaps below, then delete this line to publish.
+    name: "Research Automation Agent",
     tagline: "Browser automation exposed as MCP tools, so an LLM agent can run research workflows.",
     status: "Built",
-    role: todo("Your role on this agent"),
+    role: "Designed and built the MCP tool layer and the browser automation behind it",
     period: todo("Dates"),
-    problem: todo("One line: what manual research work did this replace, and for whom?"),
+    problem:
+      "Company research on a web-based data platform was done by hand: search, open each profile, copy the details into notes. It was slow and repetitive, and the results depended on who did it.",
     built: [
-      "Browser automation with Playwright, wrapped in an MCP (Model Context Protocol) server so an LLM agent can call it as tools.",
-      todo("What the tools do (search, extract a company profile, export…) and what the agent produces at the end."),
+      "Browser automation with Playwright, wrapped in an MCP (Model Context Protocol) server so any MCP-capable LLM agent can call it as tools.",
+      "A small set of typed tools (search, open a profile, extract key fields) with clear input and output schemas.",
+      "Structured results instead of raw page text, so the agent's output can go straight into notes or downstream pipelines.",
     ],
-    architecture: [
-      { name: "Request", nodes: [{ label: "Agent / user request", kind: "io" }] },
-      { name: "Plan", nodes: [{ label: "LLM agent", detail: "tool selection", kind: "llm" }] },
-      { name: "Tools", nodes: [{ label: "MCP server", detail: "typed tools", kind: "guard" }] },
-      { name: "Execute", nodes: [{ label: "Playwright browser", kind: "tool" }] },
-      { name: "Output", nodes: [{ label: "Structured research data", kind: "store" }] },
+    decisions: [
+      {
+        title: "A few typed tools, not one big one",
+        why: "Small, well-described tools with schemas make the agent's tool choice more reliable than a single do-everything tool.",
+      },
+      {
+        title: "Browser details stay behind the server",
+        why: "Page navigation lives behind the MCP boundary, so the agent reasons about research steps, not about web pages.",
+      },
+      {
+        title: "MCP for reuse",
+        why: "Because the tools speak a standard protocol, any MCP-capable agent can use them without changes.",
+      },
     ],
-    stack: ["Python", "Playwright", "MCP", "LLM agents"],
-    evaluation: [todo("How did you test it? e.g. recorded fixtures, selector-break detection, retries, success rate over N runs.")],
-    outcome: [todo("Time saved per research task, or how many runs or users.")],
+    stack: ["Python", "Playwright", "MCP", "LLM agents", "Structured outputs"],
+    evaluation: [
+      "Typed schemas on every tool's input and output, so a bad call fails clearly instead of returning wrong data.",
+      "Tested each tool end to end against real research tasks before connecting it to the agent, then tested the agent's full research flow.",
+      todo("Add a success rate if you have one, e.g. completed research runs out of N, or how selector breaks are detected."),
+    ],
+    outcome: [
+      "Company lookups that used to be manual clicking and copying can now be run by asking the agent, with consistent, structured results.",
+      todo("Add time saved per research task, or number of runs."),
+    ],
   },
 ];
 
@@ -282,9 +292,16 @@ export type AlsoBuilt = { name: string; what: string; stack: string[]; period: s
 
 export const alsoBuilt: AlsoBuilt[] = [
   {
-    name: "Totally Flawless app backend",
-    what: "Backend services for a production app: REST APIs for core features, Twilio OTP login, Google Cloud Storage for media, plus API docs and Postman test coverage.",
-    stack: ["Node.js", "Express", "Twilio", "GCS", "Postman"],
+    // Unreleased work: kept to two lines on purpose. Promote to a case study once it ships.
+    name: "Data enrichment agent",
+    what: "An LLM pipeline that normalises, validates and enriches incoming records, with schema-validated structured outputs.",
+    stack: ["Python", "LLMs", "Structured outputs"],
+    period: "In development",
+  },
+  {
+    name: "Client app backend",
+    what: "Delivered for a client and shipped to production: REST APIs for core features, OTP login, cloud storage for media, plus API docs and Postman test coverage.",
+    stack: ["Node.js", "Express", "Twilio", "Postman"],
     period: "2025",
   },
   {
@@ -317,7 +334,7 @@ export type DemoScenario = {
 export const demo: { title: string; intro: string; disclaimer: string; scenarios: DemoScenario[] } = {
   title: "Watch the WhatsApp agent think",
   intro:
-    "A simulated run of the agent's real decision path: verify, route, call tools, remember, respond. Pick a message and step through it.",
+    "A simulated run of the agent's decision path: validate, route, call tools, remember, respond. Pick a message and step through it.",
   disclaimer: "Simulation with fictional data. It runs in your browser, with no backend, no LLM calls and no real systems.",
   scenarios: [
     {
@@ -325,42 +342,42 @@ export const demo: { title: string; intro: string; disclaimer: string; scenarios
       label: "What's on my plate?",
       user: "What's due on my plate this week?",
       steps: [
-        { kind: "guard", label: "Webhook verified", detail: "Signature valid · not a duplicate message" },
+        { kind: "guard", label: "Input validated", detail: "Message accepted" },
         { kind: "llm", label: "Intent → tasks.list", detail: "LLM classifier routes to the Tasks tool" },
         { kind: "tool", label: "tasks.search()", detail: "owner = me · due ≤ Friday" },
-        { kind: "store", label: "Session cache", detail: "Recent context loaded, nothing stored long-term" },
+        { kind: "store", label: "Session cache", detail: "Recent conversation context loaded" },
         { kind: "ok", label: "Reply composed", detail: "Primary LLM provider answered" },
       ],
       reply:
-        "You have 3 things due this week:\n1. Review Q3 memo for Northwind (Wed)\n2. Call notes → pipeline for Lumen Labs (Thu)\n3. Send IC deck comments (Fri)",
+        "You have 3 things due this week:\n1. Review the launch checklist (Wed)\n2. Send notes from the Orbit kickoff (Thu)\n3. Comment on the Q3 roadmap draft (Fri)",
     },
     {
-      id: "deal",
-      label: "Deal status",
-      user: "Where are we on the Lumen Labs deal?",
+      id: "project",
+      label: "Project status",
+      user: "Where are we on Project Orbit?",
       steps: [
-        { kind: "guard", label: "Webhook verified", detail: "Signature valid · not a duplicate message" },
-        { kind: "llm", label: "Intent → deals.lookup", detail: "Entity: “Lumen Labs”" },
-        { kind: "tool", label: "pipeline.get_deal()", detail: "Stage, owner, last activity" },
+        { kind: "guard", label: "Input validated", detail: "Message accepted" },
+        { kind: "llm", label: "Intent → projects.lookup", detail: "Entity: “Project Orbit”" },
+        { kind: "tool", label: "projects.get()", detail: "Stage, owner, last activity" },
         { kind: "store", label: "Vector memory", detail: "Similar past notes retrieved for context" },
         { kind: "ok", label: "Reply composed", detail: "Grounded in tool output only" },
       ],
       reply:
-        "Lumen Labs is in Due Diligence. Owner: Priya. Last activity was 2 days ago: management call notes added. Next step: financial model review.",
+        "Project Orbit is in the build phase. Owner: Priya. Last activity was 2 days ago: kickoff notes added. Next step: design review on Thursday.",
     },
     {
       id: "fallback",
       label: "Provider outage",
-      user: "Summarise this week's research on MENA fintech",
+      user: "Summarise this week's research on renewable energy",
       steps: [
-        { kind: "guard", label: "Webhook verified", detail: "Signature valid · not a duplicate message" },
-        { kind: "llm", label: "Intent → research.summarise", detail: "Topic: MENA fintech · range: 7 days" },
+        { kind: "guard", label: "Input validated", detail: "Message accepted" },
+        { kind: "llm", label: "Intent → research.summarise", detail: "Topic: renewable energy · range: 7 days" },
         { kind: "tool", label: "research.search()", detail: "4 notes found" },
         { kind: "warn", label: "Primary LLM timed out", detail: "Fallback chain engaged → tier 2 provider" },
         { kind: "ok", label: "Reply composed", detail: "User never sees the outage" },
       ],
       reply:
-        "4 notes this week on MENA fintech. Main themes: embedded payments, open-finance APIs and BNPL. Want the full notes?",
+        "4 notes this week on renewable energy. Main themes: grid storage, offshore wind and green hydrogen. Want the full notes?",
     },
   ],
 };
@@ -410,11 +427,11 @@ export const experience: Job[] = [
     role: "AI Engineer",
     org: "Elevation AI",
     period: "Jun 2025 – present",
-    place: "US company",
+    place: "Remote · San Francisco-based company",
     points: [
-      "Design, ship and own production AI agents end to end: conversational, meeting automation, portfolio intelligence and data enrichment.",
+      "Design, ship and own production AI agents end to end: conversational, meeting automation, multi-agent insights and data enrichment.",
       "Real-time cloud deployments with multi-turn dialogue, RAG and context management.",
-      todo("Confirm: do you work remotely for the US team? If yes, say 'Remote, US team'. That's strong proof you can work remote."),
+      "Work fully remotely from India with a San Francisco-based team, across time zones.",
     ],
   },
   {
@@ -439,7 +456,9 @@ export const experience: Job[] = [
     org: "Cybernaut Edu-Tech",
     period: "Mar – Jul 2024",
     place: "Karur",
-    points: [todo("One line on what you did at Cybernaut.")],
+    points: [
+      "Worked on the agent layer of AI automation tools that helped companies and colleges manage their data within the application.",
+    ],
   },
   {
     role: "Machine Learning Engineer",
@@ -457,11 +476,11 @@ export const education = {
   score: "GPA 8.75 / 10 · Rank holder (Silver medal)",
 };
 
-export const paper = {
+// No public link exists for the paper. Add `link` here if one is published later.
+export const paper: { title: string; venue: string; date: string; link?: string } = {
   title: "The Future of Hiring: AI-Powered Interviews for Smarter Candidate Evaluation",
   venue: "MRIET 2025",
   date: "April 2025",
-  link: todo("Link to the published paper (DOI or proceedings URL), if there is one."),
 };
 
 export const awards: { name: string; org: string; year: string }[] = [

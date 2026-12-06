@@ -10,23 +10,25 @@ Run `npm run dev` to see each of these as a dashed red badge where it appears. P
 - [ ] **Meeting Agent, outcome** (l.190): meetings processed per week, or hours of note-taking saved.
 - [ ] **AI Insights Agent, evaluation** (l.218): how output quality is judged (advisor review rubric, golden examples, LLM-as-judge).
 - [ ] **AI Insights Agent, outcome** (l.222): e.g. fewer duplicate insights, or timeout rate before/after.
-- [ ] **Enrichment Agent, evaluation** (l.250): how accuracy is measured.
-- [ ] **Enrichment Agent, status/outcome** (l.252): is it live? If yes, set `status: "Production"` and add coverage or volume.
+- [ ] **Data enrichment agent**: now a two-line "Also built" entry because it's unreleased. Once it ships, it can become a full case study again (the old version is in git history, commit 7afe762).
 
-## PitchBook Research Agent (hidden until done, l.257)
+## Research Automation Agent (published, written by Claude from the outline)
 
-- [ ] Role, dates, the problem it solved, what the MCP tools do, how you tested it, outcome (l.260–276).
-- [ ] Then delete `draft: true` to publish it.
-- [ ] Check that automating PitchBook is within your employer's PitchBook licence terms before publishing it by name. If in doubt, call it "Research Automation Agent" and drop the brand.
+- [ ] Read every sentence and correct anything that isn't how you actually built it: role, the three tools, "tested each tool end to end", "consistent, structured results".
+- [ ] Dates (hidden until filled), a success rate, and time saved.
+- [ ] Keep the data provider unnamed, and check that automating it is within your employer's licence terms.
+
+## Confirm the "Key design decisions" (3 per case study)
+
+Each case study shows three decisions and the reason behind each, in place of an architecture diagram. The decisions come from your résumé, but most of the *reasons* are Claude's wording. Be ready to defend each one in an interview, and edit any that aren't how it really went, especially:
+- [ ] WhatsApp: "One router, many tools" and "Two-tier memory" (the reasons).
+- [ ] Meeting: one template for every meeting "produced noise"; duplicate action items "often come up more than once".
+- [ ] AI Insights: all three reasons.
+- [ ] Research: all three (the whole case study is Claude's concept).
 
 ## Facts to confirm
 
-- [ ] **Proof strip count** (l.75): the résumé says "3 production AI systems", the site says "5 AI agents designed & built". Pick one honest number and use it in both places.
-- [ ] **Remote work** (l.417): do you work remotely for Elevation AI's US team? If yes, say "Remote, US team". It's your best evidence for remote roles.
-- [ ] **Cybernaut Edu-Tech** (l.442): one line on what you did there (Mar–Jul 2024).
-- [ ] **Conference paper link** (l.464): DOI or proceedings URL for the MRIET 2025 paper.
 - [ ] **GenAI certificate** (l.481): exact title and issuer. The résumé and LinkedIn disagree.
-- [ ] **Naming**: OK to name "Totally Flawless" and describe the client as "an investment / wealth-management platform"? Both come from your résumé.
 - [ ] **Award spelling**: "Best Emerging Startuppreneur Award" is copied from your résumé. Is that the official name?
 
 ## Assets

@@ -8,6 +8,9 @@ import { Skills } from "@/components/Skills";
 import { Work } from "@/components/Work";
 import { education, site } from "@/content/site";
 
+// Regenerate the static page once a day so the years of experience and © year stay current without a redeploy.
+export const revalidate = 86400;
+
 const personJsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
@@ -18,7 +21,7 @@ const personJsonLd = {
   alumniOf: { "@type": "CollegeOrUniversity", name: education.school },
   address: { "@type": "PostalAddress", addressLocality: "Chennai", addressCountry: "IN" },
   email: `mailto:${site.email}`,
-  sameAs: [site.linkedin, site.github],
+  sameAs: [site.linkedin, site.github, site.topmate],
   knowsAbout: ["Agentic AI", "Large Language Models", "Multi-agent systems", "LangGraph", "Model Context Protocol", "RAG"],
 };
 

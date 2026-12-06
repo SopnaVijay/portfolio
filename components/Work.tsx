@@ -1,5 +1,4 @@
 import { alsoBuilt, caseStudies } from "@/content/site";
-import { legend, nodeStyle } from "./ArchDiagram";
 import { CaseStudy } from "./CaseStudy";
 import { Section } from "./Section";
 
@@ -23,24 +22,11 @@ function CaseIndex() {
   );
 }
 
-function Legend() {
-  return (
-    <ul aria-label="Diagram legend" className="mb-8 flex flex-wrap gap-x-5 gap-y-2">
-      {legend.map((l) => (
-        <li key={l.kind} className="flex items-center gap-2 text-xs text-faint">
-          <span aria-hidden="true" className={`inline-block h-3 w-5 rounded border ${nodeStyle[l.kind]}`} />
-          {l.label}
-        </li>
-      ))}
-    </ul>
-  );
-}
-
 function AlsoBuilt() {
   return (
     <div className="reveal mt-16">
       <h3 className="font-mono text-xs tracking-[0.16em] text-faint uppercase">Also built</h3>
-      <ul className="mt-5 grid gap-4 md:grid-cols-3">
+      <ul className="mt-5 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
         {alsoBuilt.map((p) => (
           <li key={p.name} className="flex flex-col rounded-2xl border border-line p-5 transition-colors hover:border-line-strong">
             <p className="font-mono text-xs text-faint">{p.period}</p>
@@ -61,10 +47,9 @@ export function Work() {
       index="01"
       label="Featured work"
       title={<>Agents in production, <em className="text-signal-ink">and how I know they work.</em></>}
-      intro="Each case covers the problem, the architecture, the stack, how I tested it and what it changed. Employer and client work is described at the architecture level only."
+      intro="Each case covers the problem, the key design decisions and why I made them, how I tested it and what it changed. Employer and client work is described at a high level, with no internal details."
     >
       <CaseIndex />
-      <Legend />
       <div className="space-y-8">
         {studies.map((study, i) => (
           <CaseStudy key={study.id} study={study} index={i} />

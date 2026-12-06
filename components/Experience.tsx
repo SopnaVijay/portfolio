@@ -1,6 +1,6 @@
 import { awards, certifications, education, experience, languages, paper } from "@/content/site";
 import { Section } from "./Section";
-import { isVisible, Text, TodoBadge, visibleLines } from "./Text";
+import { Text, TodoBadge, visibleLines } from "./Text";
 
 function Timeline() {
   return (
@@ -53,9 +53,7 @@ function Credentials() {
         <p className="font-display text-xl leading-snug text-ink">
           {typeof paper.link === "string" ? <a href={paper.link} className="underline decoration-line-strong underline-offset-4 hover:decoration-signal">{paper.title}</a> : paper.title}
         </p>
-        <p className="mt-2 font-mono text-xs text-faint">{paper.venue} · {paper.date}</p>
-        {isVisible(paper.link) && typeof paper.link !== "string" ? <TodoBadge note={paper.link} /> : null}
-      </Card>
+        <p className="mt-2 font-mono text-xs text-faint">{paper.venue} · {paper.date}</p>      </Card>
 
       <Card title="Awards">
         <ul className="space-y-2.5">

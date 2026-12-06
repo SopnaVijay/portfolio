@@ -14,11 +14,11 @@ npm run lint
 
 ## Edit content
 
-All text lives in **`content/site.ts`**: hero, proof strip, case studies (including architecture diagrams), demo script, skills, experience, education, awards and certifications. Components only render what's there.
+All text lives in **`content/site.ts`**: hero, proof strip, case studies, demo script, skills, experience, education, awards and certifications. Components only render what's there.
 
 - **Gaps** are written as `todo("what's missing")`. In `npm run dev` they show as dashed red badges. In production they're dropped. See `TODO.md` for the full list.
 - **Draft case studies** (`draft: true`) only appear in dev. Delete the flag once the case study is complete.
-- **Architecture diagrams** are data: an ordered list of `stages`, each with `nodes` of kind `llm | tool | store | guard | io`.
+- **Case studies** show three `decisions` (title + why) instead of architecture diagrams, so no system layout of employer work is published.
 - **Résumé**: replace `public/resume.pdf`.
 
 ## Structure
