@@ -1,0 +1,186 @@
+@import "tailwindcss";
+
+/* Theme is driven by data-theme on <html>, set before paint by the inline
+   script in layout.tsx (saved choice → system preference). */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* ---------------------------------------------------------------------------
+   Design tokens: "agent console". Warm graphite + one amber signal colour.
+   All text/background pairs below meet WCAG AA (≥4.5:1) in both themes.
+   ------------------------------------------------------------------------ */
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0d0c0b;
+  --surface: #151311;
+  --surface-2: #1d1a17;
+  --line: #2c2824;
+  --line-strong: #3d3832;
+  --ink: #f3eee7;
+  --muted: #b0a89e;
+  --faint: #8d857b;
+  --signal: #f5a524;          /* fills, glows, focus */
+  --signal-ink: #f7b347;      /* accent text on bg */
+  --on-signal: #17130d;       /* text on a signal fill */
+  --ok: #7fd1a0;
+  --warn: #f08a6c;
+  --glow: rgb(245 165 36 / 0.16);
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f6f2eb;
+  --surface: #fffdf9;
+  --surface-2: #efe9df;
+  --line: #e2d9cb;
+  --line-strong: #cfc3b1;
+  --ink: #1b1916;
+  --muted: #554e46;
+  --faint: #6b6359;
+  --signal: #e8920c;
+  --signal-ink: #8f4a00;
+  --on-signal: #1b1916;
+  --ok: #1f7a4a;
+  --warn: #b4421f;
+  --glow: rgb(232 146 12 / 0.14);
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-signal: var(--signal);
+  --color-signal-ink: var(--signal-ink);
+  --color-on-signal: var(--on-signal);
+  --color-ok: var(--ok);
+  --color-warn: var(--warn);
+
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-display: var(--font-instrument), Georgia, serif;
+}
+
+/* ---------------------------------------------------------------------------
+   Base
+   ------------------------------------------------------------------------ */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--signal);
+  color: var(--on-signal);
+}
+
+:focus-visible {
+  outline: 2px solid var(--signal);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Faint engineering grid, used behind the hero. */
+.bg-grid {
+  background-image:
+    linear-gradient(to right, var(--line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--line) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, #000 30%, transparent 75%);
+}
+
+.glow {
+  background: radial-gradient(closest-side, var(--glow), transparent);
+}
+
+/* ---------------------------------------------------------------------------
+   Motion. Everything here is CSS-only, and all of it is off under
+   prefers-reduced-motion.
+   ------------------------------------------------------------------------ */
+@media (prefers-reduced-motion: no-preference) {
+  /* Hero agent trace: lines type in one after another. */
+  .trace-line {
+    opacity: 0;
+    animation: trace-in 0.45s ease-out forwards;
+    animation-delay: calc(var(--i) * 0.55s + 0.4s);
+  }
+
+  .caret {
+    animation: blink 1s steps(1) infinite;
+  }
+
+  .pulse-dot {
+    animation: pulse 2.4s ease-in-out infinite;
+  }
+
+  .float-glow {
+    animation: drift 14s ease-in-out infinite alternate;
+  }
+
+  /* Scroll reveal, driven by the scroll timeline: no JavaScript. Browsers
+     without view timelines simply show the content. */
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 40%;
+    }
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+@keyframes trace-in {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+@keyframes pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgb(127 209 160 / 0.55); }
+  50% { box-shadow: 0 0 0 6px rgb(127 209 160 / 0); }
+}
+
+@keyframes drift {
+  from { transform: translate3d(-4%, -2%, 0) scale(1); }
+  to { transform: translate3d(4%, 3%, 0) scale(1.08); }
+}
+
+@keyframes reveal {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes step-in {
+  from { opacity: 0; transform: translateX(-6px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .step-in {
+    animation: step-in 0.35s ease-out both;
+  }
+}

@@ -1,3 +1,0 @@
-This is a placeholder for your resume.
-Please replace this file with your actual resume PDF file.
-Name the file "resume.pdf" and place it in the public folder.
