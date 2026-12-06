@@ -2,7 +2,7 @@ import { site } from "@/content/site";
 
 const links = [
   { label: "Email", value: site.email, href: `mailto:${site.email}` },
-  { label: "LinkedIn", value: "in/sopna-vijay", href: site.linkedin },
+  { label: "LinkedIn", value: "in/sopna-vijay-a26232250", href: site.linkedin },
   { label: "GitHub", value: "SopnaVijay", href: site.github },
 ];
 

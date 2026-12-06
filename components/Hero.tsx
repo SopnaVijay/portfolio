@@ -17,14 +17,14 @@ function AgentTrace() {
         <span className="font-mono text-xs text-muted">whatsapp-agent · live trace</span>
         <span className="ml-auto font-mono text-[11px] text-faint">simulated</span>
       </div>
-      <ol className="space-y-2 overflow-x-auto px-4 py-5 font-mono text-[12.5px] leading-relaxed sm:text-[13px]">
+      <ol className="space-y-2 overflow-x-auto px-4 py-5 font-mono text-[11.5px] leading-relaxed sm:text-[13px]">
         {hero.trace.map((line, i) => (
           <li
             key={line.text}
-            className={`trace-line whitespace-pre ${traceColor[line.kind]}`}
+            className={`trace-line flex whitespace-pre-wrap sm:whitespace-pre ${traceColor[line.kind]}`}
             style={{ "--i": i } as CSSProperties}
           >
-            <span className="mr-3 text-faint select-none" aria-hidden="true">
+            <span className="mr-3 shrink-0 text-faint select-none" aria-hidden="true">
               {String(i + 1).padStart(2, "0")}
             </span>
             {line.text}
@@ -48,7 +48,7 @@ export function Hero() {
       <div className="bg-grid pointer-events-none absolute inset-0 opacity-60" aria-hidden="true" />
       <div className="glow float-glow pointer-events-none absolute -top-40 right-[-10%] size-[640px]" aria-hidden="true" />
 
-      <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-5 sm:px-8 lg:grid-cols-[1.15fr_1fr] lg:gap-16">
+      <div className="relative mx-auto grid max-w-6xl grid-cols-1 items-center gap-12 px-5 sm:px-8 lg:grid-cols-[1.15fr_1fr] lg:gap-16 [&>*]:min-w-0">
         <div>
           <a
             href="#contact"
@@ -58,8 +58,9 @@ export function Hero() {
             {site.availability.badge}
           </a>
 
-          <p className="mt-8 font-mono text-sm text-muted">
-            {site.name} <span className="text-faint">·</span> {hero.eyebrow}
+          <p className="mt-8 flex flex-wrap items-baseline gap-x-3 gap-y-1">
+            <span className="text-xl font-medium tracking-tight text-ink sm:text-2xl">{site.name}</span>
+            <span className="font-mono text-sm text-muted">{hero.eyebrow}</span>
           </p>
           <h1 id="hero-title" className="mt-4 font-display text-[2.75rem] leading-[1.02] tracking-tight text-ink sm:text-7xl">
             {hero.headline.lead}{" "}

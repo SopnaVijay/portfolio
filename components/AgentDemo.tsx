@@ -21,7 +21,9 @@ function prefersReducedMotion() {
 /** Scripted, client-only simulation of the WhatsApp agent's decision path. */
 export function AgentDemo({ scenarios }: { scenarios: DemoScenario[] }) {
   const [active, setActive] = useState(0);
-  const [shown, setShown] = useState(0); // trace steps revealed; steps.length + 1 = reply shown
+  // Trace steps revealed; steps.length + 1 = reply shown. Starts completed so a
+  // visitor who only scrolls past still sees a full run.
+  const [shown, setShown] = useState(scenarios[0].steps.length + 1);
   const [playing, setPlaying] = useState(false);
 
   const scenario = scenarios[active];
@@ -125,19 +127,28 @@ export function AgentDemo({ scenarios }: { scenarios: DemoScenario[] }) {
             const visible = i < shown;
             const tone = stepTone[s.kind];
             return (
-              <li
-                key={`${scenario.id}-${s.label}`}
-                className={`relative flex gap-4 pb-4 transition-opacity duration-300 ${visible ? "opacity-100" : "opacity-25"}`}
-                aria-hidden={!visible}
-              >
+              <li key={`${scenario.id}-${s.label}`} className="relative flex gap-4 pb-4" aria-hidden={!visible}>
                 {i < scenario.steps.length - 1 ? (
                   <span aria-hidden="true" className="absolute top-5 bottom-0 left-[9px] w-px bg-line" />
                 ) : null}
-                <span aria-hidden="true" className={`relative mt-1 size-[19px] shrink-0 rounded-full border-2 ${tone.dot}`} />
-                <div>
-                  <p className={`font-mono text-sm ${tone.text}`}>{s.label}</p>
-                  <p className="mt-0.5 text-sm text-muted">{s.detail}</p>
-                </div>
+                {visible ? (
+                  <>
+                    <span aria-hidden="true" className={`step-in relative mt-1 size-[19px] shrink-0 rounded-full border-2 ${tone.dot}`} />
+                    <div className="step-in">
+                      <p className={`font-mono text-sm ${tone.text}`}>{s.label}</p>
+                      <p className="mt-0.5 text-sm text-muted">{s.detail}</p>
+                    </div>
+                  </>
+                ) : (
+                  // Pending step: a placeholder with no text, so nothing low-contrast is rendered.
+                  <>
+                    <span aria-hidden="true" className="relative mt-1 size-[19px] shrink-0 rounded-full border-2 border-line" />
+                    <div aria-hidden="true" className="flex-1 space-y-2 pt-1.5">
+                      <span className="block h-2.5 w-32 rounded bg-surface-2" />
+                      <span className="block h-2.5 w-56 max-w-full rounded bg-surface-2" />
+                    </div>
+                  </>
+                )}
               </li>
             );
           })}
