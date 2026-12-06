@@ -13,7 +13,7 @@ type Props = {
 /** Shared section shell: mono index + label, serif title, consistent rhythm. */
 export function Section({ id, index, label, title, intro, children, className = "" }: Props) {
   return (
-    <section id={id} aria-labelledby={`${id}-title`} className={`border-t border-line py-20 sm:py-28 ${className}`}>
+    <section id={id} aria-labelledby={`${id}-title`} className={`cv-auto border-t border-line py-20 sm:py-28 ${className}`}>
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <header className="reveal mb-12 max-w-3xl sm:mb-16">
           <p className="font-mono text-xs tracking-[0.2em] text-signal-ink uppercase">

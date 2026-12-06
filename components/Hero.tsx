@@ -11,7 +11,7 @@ const traceColor: Record<(typeof hero.trace)[number]["kind"], string> = {
 
 function AgentTrace() {
   return (
-    <figure className="relative rounded-2xl border border-line bg-surface/80 shadow-2xl shadow-black/20 backdrop-blur">
+    <figure className="relative rounded-2xl border border-line bg-surface shadow-2xl shadow-black/20">
       <div className="flex items-center gap-2 border-b border-line px-4 py-3">
         <span className="pulse-dot size-2 rounded-full bg-ok" aria-hidden="true" />
         <span className="font-mono text-xs text-muted">whatsapp-agent · live trace</span>
@@ -46,7 +46,7 @@ export function Hero() {
   return (
     <section id="top" aria-labelledby="hero-title" className="relative overflow-hidden pt-28 pb-16 sm:pt-36 sm:pb-24">
       <div className="bg-grid pointer-events-none absolute inset-0 opacity-60" aria-hidden="true" />
-      <div className="glow float-glow pointer-events-none absolute -top-40 right-[-10%] size-[640px]" aria-hidden="true" />
+      <div className="glow pointer-events-none absolute -top-40 right-[-10%] size-[640px]" aria-hidden="true" />
 
       <div className="relative mx-auto grid max-w-6xl grid-cols-1 items-center gap-12 px-5 sm:px-8 lg:grid-cols-[1.15fr_1fr] lg:gap-16 [&>*]:min-w-0">
         <div>

@@ -105,6 +105,13 @@ body {
   background: radial-gradient(closest-side, var(--glow), transparent);
 }
 
+/* Below-the-fold sections skip layout and paint until they approach the
+   viewport. The page is long on phones, so this cuts the initial render cost. */
+.cv-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 1200px;
+}
+
 /* ---------------------------------------------------------------------------
    Motion. Everything here is CSS-only, and all of it is off under
    prefers-reduced-motion.
@@ -117,17 +124,27 @@ body {
     animation-delay: calc(var(--i) * 0.55s + 0.4s);
   }
 
+  /* Finite loops: anything animating forever keeps the browser producing
+     frames, which measurably costs blocking time on slower phones. */
   .caret {
-    animation: blink 1s steps(1) infinite;
+    animation: blink 1s steps(1) 8;
   }
 
-  .pulse-dot {
-    animation: pulse 2.4s ease-in-out infinite;
+  /* Ring animates transform + opacity only, so it runs on the compositor
+     without repainting. (A box-shadow pulse repaints every frame.) */
+  .pulse-dot::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: inherit;
+    animation: pulse-ring 2.4s ease-out 4 both;
+    animation-delay: 5s;
   }
 
-  .float-glow {
-    animation: drift 14s ease-in-out infinite alternate;
-  }
+  /* Note: the hero glow is intentionally static. An infinitely scaling 640px
+     gradient re-rasterised every frame and cost ~3s of blocking time in
+     Lighthouse's mobile run. */
 
   /* Scroll reveal, driven by the scroll timeline: no JavaScript. Browsers
      without view timelines simply show the content. */
@@ -159,14 +176,13 @@ body {
   50% { opacity: 0; }
 }
 
-@keyframes pulse {
-  0%, 100% { box-shadow: 0 0 0 0 rgb(127 209 160 / 0.55); }
-  50% { box-shadow: 0 0 0 6px rgb(127 209 160 / 0); }
+@keyframes pulse-ring {
+  from { transform: scale(1); opacity: 0.6; }
+  to { transform: scale(3); opacity: 0; }
 }
 
-@keyframes drift {
-  from { transform: translate3d(-4%, -2%, 0) scale(1); }
-  to { transform: translate3d(4%, 3%, 0) scale(1.08); }
+.pulse-dot {
+  position: relative;
 }
 
 @keyframes reveal {
